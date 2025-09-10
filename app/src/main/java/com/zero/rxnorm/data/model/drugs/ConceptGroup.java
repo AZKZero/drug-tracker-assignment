@@ -8,6 +8,6 @@ import lombok.Data;
 
 @Data
 public class ConceptGroup {
-    @SerializedName("conceptProperties") List<Drug> conceptProperties;
+    @SerializedName("conceptProperties") List<Drug> drugs;
     @SerializedName("tty") String tty;
 }
