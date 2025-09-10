@@ -1,4 +1,5 @@
 plugins {
+    id 'com.google.dagger.hilt.android'
     alias(libs.plugins.android.application)
 }
 
@@ -49,5 +50,7 @@ dependencies {
 
     implementation libs.okhttp
     implementation libs.logging.interceptor
+    implementation libs.hilt.android
+    annotationProcessor libs.hilt.android.compiler
 
 }
