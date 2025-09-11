@@ -19,7 +19,7 @@ public interface DrugDao {
     void insertDrug(Drug drug);
 
     @Query("SELECT * FROM Drug")
-    List<Drug> getAllDrugs();
+    List<Drug> getMyMedications();
 
     @Query("SELECT * FROM Drug WHERE id = :id")
     Drug getDrugById(int id);

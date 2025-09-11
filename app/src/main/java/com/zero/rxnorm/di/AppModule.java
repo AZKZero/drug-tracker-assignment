@@ -3,12 +3,18 @@ package com.zero.rxnorm.di;
 import static com.zero.rxnorm.data.Constants.BASE_URL;
 
 import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.room.Room;
 
 import com.zero.rxnorm.db.AppDatabase;
 import com.zero.rxnorm.db.DrugDao;
 import com.zero.rxnorm.repository.drugs.ApiService;
+
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import javax.inject.Singleton;
 
@@ -51,5 +57,17 @@ public class AppModule {
     @Singleton
     public static DrugDao provideDrugDao(AppDatabase db) {
         return db.drugDao();
+    }
+
+    @Provides
+    @Singleton
+    public ExecutorService provideBackgroundExecutor() {
+        return Executors.newFixedThreadPool(2); // shared pool for IO tasks
+    }
+
+    @Provides
+    @Singleton
+    public Executor provideMainExecutor() {
+        return command -> new Handler(Looper.getMainLooper()).post(command);
     }
 }
