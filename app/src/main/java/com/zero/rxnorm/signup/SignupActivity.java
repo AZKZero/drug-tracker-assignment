@@ -4,6 +4,7 @@ import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 import static android.widget.Toast.LENGTH_SHORT;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -17,6 +18,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
 import com.zero.rxnorm.databinding.ActivitySignupBinding;
+import com.zero.rxnorm.home.HomeActivity;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -118,6 +120,8 @@ public class SignupActivity extends AppCompatActivity {
                 .addOnSuccessListener(this, authResult -> {
                     Log.e("TAG", "signupUsingFirebase: " + Optional.ofNullable(FirebaseAuth.getInstance().getCurrentUser()).map(FirebaseUser::getEmail).orElse("NONE"));
                     FirebaseAuth.getInstance().getCurrentUser().updateProfile(new UserProfileChangeRequest.Builder().setDisplayName(name).build()).addOnCompleteListener(this, task -> {
+                        finishAffinity();
+                        startActivity(new Intent(this, HomeActivity.class));
                     });
                 })
                 .addOnFailureListener(this, e -> {

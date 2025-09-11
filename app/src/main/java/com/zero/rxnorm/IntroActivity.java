@@ -13,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.zero.rxnorm.databinding.ActivityIntroBinding;
+import com.zero.rxnorm.home.HomeActivity;
 import com.zero.rxnorm.login.LoginActivity;
 import com.zero.rxnorm.signup.SignupActivity;
 
@@ -39,7 +40,8 @@ public class IntroActivity extends AppCompatActivity {
         Optional.ofNullable(FirebaseAuth.getInstance().getCurrentUser())
                 .ifPresentOrElse(
                         firebaseUser -> {
-
+                            finishAffinity();
+                            startActivity(new Intent(this, HomeActivity.class));
                         },
                         () -> {
                             binding.signup.setVisibility(VISIBLE);

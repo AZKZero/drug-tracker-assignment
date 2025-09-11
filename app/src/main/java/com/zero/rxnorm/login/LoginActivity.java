@@ -4,6 +4,7 @@ import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 import static android.widget.Toast.LENGTH_SHORT;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -16,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.zero.rxnorm.databinding.ActivityLoginBinding;
+import com.zero.rxnorm.home.HomeActivity;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -94,6 +96,8 @@ public class LoginActivity extends AppCompatActivity {
                 .addOnCompleteListener(this, task -> binding.shadowScrim.setVisibility(GONE))
                 .addOnSuccessListener(this, authResult -> {
                     Log.e("TAG", "loginUsingFirebase: " + Optional.ofNullable(FirebaseAuth.getInstance().getCurrentUser()).map(FirebaseUser::getEmail).orElse("NONE"));
+                    finishAffinity();
+                    startActivity(new Intent(this, HomeActivity.class));
                 })
                 .addOnFailureListener(this, e -> {
                     Toast.makeText(this, "Error: " + e.getLocalizedMessage(), LENGTH_SHORT).show();
