@@ -8,4 +8,6 @@
     <string name="cd_app_icon">App Icon</string>
     <string name="btn_add_to_medication">Add To My Medication</string>
     <string name="btn_delete">Delete</string>
+    <string name="btn_search_medication">Search Medication</string>
+    <string name="hint_search_drugs">Search drugs</string>
 </resources>
