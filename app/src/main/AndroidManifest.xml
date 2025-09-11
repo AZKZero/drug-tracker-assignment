@@ -13,8 +13,9 @@
         android:name=".App"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.RxNorm">
+        android:theme="@style/Base.Theme.RxNorm">
         <activity
+            android:theme="@style/Theme.RxNorm.Intro"
             android:name=".IntroActivity"
             android:exported="true">
             <intent-filter>
@@ -25,6 +26,7 @@
         </activity>
         <activity android:name="com.zero.rxnorm.login.LoginActivity" android:exported="false" />
         <activity android:name="com.zero.rxnorm.signup.SignupActivity" android:exported="false"/>
+        <activity android:name="com.zero.rxnorm.home.HomeActivity" android:exported="false" />
     </application>
 
 </manifest>
