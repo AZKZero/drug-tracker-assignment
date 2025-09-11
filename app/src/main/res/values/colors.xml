@@ -4,4 +4,5 @@
     <color name="white">#FFFFFFFF</color>
     <color name="background">#E0EAFF</color>
     <color name="primary">#007AFF</color>
+    <color name="red">#F44837</color>
 </resources>

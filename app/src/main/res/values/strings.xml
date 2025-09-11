@@ -6,4 +6,6 @@
     <string name="hint_enter_name">Enter Name</string>
     <string name="btn_signup">Sign Up</string>
     <string name="cd_app_icon">App Icon</string>
+    <string name="btn_add_to_medication">Add To My Medication</string>
+    <string name="btn_delete">Delete</string>
 </resources>

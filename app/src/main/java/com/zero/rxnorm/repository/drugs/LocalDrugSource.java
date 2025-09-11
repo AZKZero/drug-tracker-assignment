@@ -1,5 +1,7 @@
 package com.zero.rxnorm.repository.drugs;
 
+import androidx.lifecycle.LiveData;
+
 import com.zero.rxnorm.data.model.drugs.Drug;
 import com.zero.rxnorm.db.DrugDao;
 
@@ -20,7 +22,15 @@ public class LocalDrugSource implements DrugSource {
         return dao.getMyMedications();
     }
 
+    public LiveData<List<Drug>> getMyMedicationsAsLiveData() {
+        return dao.getMyMedicationsAsLiveData();
+    }
+
     public void addNewDrug(Drug drug) {
        dao.insertDrug(drug);
+    }
+
+    public void deleteDrug(Drug drug) {
+        dao.deleteDrug(drug.getId());
     }
 }

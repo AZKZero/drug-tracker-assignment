@@ -1,5 +1,6 @@
 package com.zero.rxnorm.db;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
@@ -21,9 +22,15 @@ public interface DrugDao {
     @Query("SELECT * FROM Drug")
     List<Drug> getMyMedications();
 
+    @Query("SELECT * FROM Drug")
+    LiveData<List<Drug>> getMyMedicationsAsLiveData();
+
     @Query("SELECT * FROM Drug WHERE id = :id")
     Drug getDrugById(int id);
 
     @Query("DELETE FROM Drug")
     void clearAll();
+
+    @Query("DELETE FROM Drug WHERE id=:id")
+    void deleteDrug(int id);
 }

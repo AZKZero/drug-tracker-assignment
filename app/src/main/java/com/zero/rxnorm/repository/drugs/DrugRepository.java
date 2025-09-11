@@ -1,10 +1,13 @@
 package com.zero.rxnorm.repository.drugs;
 
+import androidx.lifecycle.LiveData;
+
 import com.zero.rxnorm.data.model.drugs.Drug;
 import com.zero.rxnorm.repository.Repository;
 import com.zero.rxnorm.utils.IOToMainFuture;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 
@@ -27,11 +30,23 @@ public class DrugRepository implements Repository {
         this.backgroundExecutor = backgroundExecutor;
     }
 
-    public void getDrugs(String tty, IOToMainFuture.Success<List<Drug>> success, IOToMainFuture.Error error) {
-        IOToMainFuture.runAsync(() -> remoteDrugSource.getDrugsList(tty), mainThreadExecutor, backgroundExecutor, success, error);
+    public void getDrugs(String tty, String name, IOToMainFuture.Success<List<Drug>> success, IOToMainFuture.Error error) {
+        IOToMainFuture.runAsync(() -> remoteDrugSource.getDrugsList(tty, name), mainThreadExecutor, backgroundExecutor, success, error);
     }
 
     public void getMyMedications(IOToMainFuture.Success<List<Drug>> success, IOToMainFuture.Error error) {
         IOToMainFuture.runAsync(localDrugSource::getMyMedications, mainThreadExecutor, backgroundExecutor, success, error);
+    }
+
+    public LiveData<List<Drug>> getMyMedicationsAsLiveData() {
+        return localDrugSource.getMyMedicationsAsLiveData();
+    }
+
+    public void deleteDrug(Drug drug) {
+        CompletableFuture.runAsync(() -> localDrugSource.deleteDrug(drug)).whenComplete((unused, throwable) -> {});
+    }
+
+    public void saveDrug(Drug drug) {
+        CompletableFuture.runAsync(() -> localDrugSource.addNewDrug(drug));
     }
 }
