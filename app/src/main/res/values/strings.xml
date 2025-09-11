@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">RxNorm</string>
+    <string name="btn_login">Login</string>
+    <string name="hint_enter_email">Enter Email</string>
+    <string name="hint_enter_password">Enter Password</string>
+    <string name="hint_enter_name">Enter Name</string>
+    <string name="btn_signup">Sign Up</string>
 </resources>
