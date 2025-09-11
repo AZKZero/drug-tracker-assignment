@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "238167175681",
+    "project_id": "assignmentrxnorm",
+    "storage_bucket": "assignmentrxnorm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:238167175681:android:9a73c3801954ddeb1ac600",
+        "android_client_info": {
+          "package_name": "com.zero.rxnorm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAdCJ1NWo48va91iGFYBkbQin7nGjDUAxw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
