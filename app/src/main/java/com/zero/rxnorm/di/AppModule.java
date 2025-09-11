@@ -10,7 +10,7 @@ import androidx.room.Room;
 
 import com.zero.rxnorm.db.AppDatabase;
 import com.zero.rxnorm.db.DrugDao;
-import com.zero.rxnorm.repository.drugs.ApiService;
+import com.zero.rxnorm.repository.drugs.DrugsApiService;
 
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
@@ -41,8 +41,8 @@ public class AppModule {
 
     @Provides
     @Singleton
-    public static ApiService provideApiService(Retrofit retrofit) {
-        return retrofit.create(ApiService.class);
+    public static DrugsApiService provideApiService(Retrofit retrofit) {
+        return retrofit.create(DrugsApiService.class);
     }
 
     @Provides

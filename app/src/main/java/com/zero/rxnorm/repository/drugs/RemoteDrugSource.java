@@ -13,22 +13,21 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 @Singleton
-public class RemoteSource implements Source {
-    private final ApiService apiService;
+public class RemoteDrugSource implements DrugSource {
+    private final DrugsApiService drugsApiService;
 
     @Inject
-    public RemoteSource(ApiService apiService) {
-        this.apiService = apiService;
+    public RemoteDrugSource(DrugsApiService drugsApiService) {
+        this.drugsApiService = drugsApiService;
     }
 
-    @Override
     public List<Drug> getDrugsList(String tty) {
         try {
-            var a = apiService.getDrugs().execute();
+            var a = drugsApiService.getDrugs("cymbalta", "psn").execute();
             if (a.isSuccessful()) {
                 return Optional.ofNullable(a.body())
                         .map(DrugsResponse::getDrugGroup)
-                        .map(DrugGroup::getConceptGroup).flatMap(groups -> groups.stream().filter(group -> group.getTty().equalsIgnoreCase("sbd")).findFirst())
+                        .map(DrugGroup::getConceptGroup).flatMap(groups -> groups.stream().filter(group -> group.getTty().equalsIgnoreCase(tty)).findFirst())
                         .map(ConceptGroup::getDrugs)
                         .orElse(List.of());
             } else {
