@@ -10,6 +10,7 @@ User can also delete items from their own medication list.
   - Firebase Auth
   - Email/Password
   - Sign up and Login
+  - Logout
 - Search
   - getDrugs endpoint, filter top 10
   - Recyclerview, best overall, also swipe gesture easy support
