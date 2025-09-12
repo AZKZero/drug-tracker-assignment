@@ -18,7 +18,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="?android:colorBackground"
-            app:title="Signup"
+            app:title="Add New Drug"
             app:titleCentered="true"
             app:titleTextAppearance="@style/ToolbarTitleStyle" />
     </com.google.android.material.appbar.AppBarLayout>
@@ -88,7 +88,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="10dp"
         android:layout_marginTop="10dp"
-        android:text="@string/btn_signup"
+        android:text="@string/btn_add_new_drug"
         app:layout_constraintBottom_toBottomOf="parent" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
