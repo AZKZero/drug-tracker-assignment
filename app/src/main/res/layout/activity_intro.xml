@@ -21,7 +21,7 @@
         android:id="@+id/signup"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/btn_signup"
+        android:text="@string/btn_signup_long"
         android:layout_marginHorizontal="12dp"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/login"
@@ -32,7 +32,7 @@
         style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/btn_login"
+        android:text="@string/btn_login_long"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         tools:visibility="visible" />

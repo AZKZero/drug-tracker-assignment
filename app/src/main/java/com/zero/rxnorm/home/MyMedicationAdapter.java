@@ -34,7 +34,7 @@ public class MyMedicationAdapter extends RecyclerView.Adapter<MyMedicationAdapte
     @NonNull
     @Override
     public MyMedicationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new MyMedicationViewHolder(VhMyMedicationBinding.inflate(LayoutInflater.from(parent.getContext())), callback);
+        return new MyMedicationViewHolder(VhMyMedicationBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false), callback);
     }
 
     @Override
@@ -122,6 +122,7 @@ public class MyMedicationAdapter extends RecyclerView.Adapter<MyMedicationAdapte
 
         void bind(Drug drug) {
             binding.name.setText(drug.getName());
+            binding.rxcui.setText("Rxcui "+drug.getRxcui());
             binding.btnDelete.setOnClickListener(v -> callback.onDeleteClicked(drug));
         }
     }

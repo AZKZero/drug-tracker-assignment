@@ -19,7 +19,7 @@
             android:background="?android:colorBackground"
             android:layout_height="wrap_content"
             app:titleTextAppearance="@style/ToolbarTitleStyle"
-            app:title="Login"
+            app:title="@string/btn_login"
             app:titleCentered="true" />
     </com.google.android.material.appbar.AppBarLayout>
 

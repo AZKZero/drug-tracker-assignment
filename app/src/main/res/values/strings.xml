@@ -1,13 +1,16 @@
 <resources>
     <string name="app_name">RxNorm</string>
-    <string name="btn_login">Login</string>
+    <string name="btn_login">Log In</string>
+    <string name="btn_login_long">I already have an account</string>
     <string name="hint_enter_email">Enter Email</string>
     <string name="hint_enter_password">Enter Password</string>
     <string name="hint_enter_name">Enter Name</string>
-    <string name="btn_signup">Sign Up</string>
+    <string name="btn_signup">Create Account</string>
+    <string name="btn_signup_long">Create New Account</string>
     <string name="cd_app_icon">App Icon</string>
-    <string name="btn_add_to_medication">Add To My Medication</string>
+    <string name="btn_add_to_medication">Add Medication to List</string>
     <string name="btn_delete">Delete</string>
-    <string name="btn_search_medication">Search Medication</string>
+    <string name="btn_search_medication">Search Medications</string>
     <string name="hint_search_drugs">Search drugs</string>
+    <string name="cd_medicine_icon">medicine icon</string>
 </resources>

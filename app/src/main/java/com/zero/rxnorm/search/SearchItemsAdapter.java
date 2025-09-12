@@ -1,12 +1,9 @@
 package com.zero.rxnorm.search;
 
-import android.graphics.Canvas;
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.zero.rxnorm.data.model.drugs.Drug;
@@ -34,7 +31,7 @@ public class SearchItemsAdapter extends RecyclerView.Adapter<SearchItemsAdapter.
     @NonNull
     @Override
     public SearchItemsViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new SearchItemsViewHolder(VhSearchItemBinding.inflate(LayoutInflater.from(parent.getContext())), callback);
+        return new SearchItemsViewHolder(VhSearchItemBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false), callback);
     }
 
     @Override
