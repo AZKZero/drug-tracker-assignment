@@ -1,5 +1,6 @@
 package com.zero.rxnorm.home;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
 import android.provider.CalendarContract;
@@ -94,8 +95,10 @@ public class HomeActivity extends AppCompatActivity implements MyMedicationAdapt
                 .putExtra(CalendarContract.Events.TITLE, "Take Medication")
                 .putExtra(CalendarContract.Events.DESCRIPTION, drug.getName());
 
-        if (intent.resolveActivity(getPackageManager()) != null) {
+        try {
             startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "No Calendar app found", Toast.LENGTH_SHORT).show();
         }
     }
 }
