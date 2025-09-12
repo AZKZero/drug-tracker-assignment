@@ -27,16 +27,16 @@
         <activity
             android:theme="@style/Theme.RxNorm.Intro"
             android:name=".IntroActivity"
-            android:exported="true">
+            android:exported="true" />
+        <activity android:name="com.zero.rxnorm.login.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.zero.rxnorm.signup.SignupActivity" android:exported="false"  android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.zero.rxnorm.home.HomeActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name="com.zero.rxnorm.login.LoginActivity" android:exported="false" />
-        <activity android:name="com.zero.rxnorm.signup.SignupActivity" android:exported="false"/>
-        <activity android:name="com.zero.rxnorm.home.HomeActivity" android:exported="false" />
         <activity android:name="com.zero.rxnorm.search.SearchActivity" android:exported="false" />
     </application>
 

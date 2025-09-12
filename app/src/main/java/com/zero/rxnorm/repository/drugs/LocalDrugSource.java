@@ -33,4 +33,8 @@ public class LocalDrugSource implements DrugSource {
     public void deleteDrug(Drug drug) {
         dao.deleteDrug(drug.getId());
     }
+
+    public void clearAll() {
+        dao.clearAll();
+    }
 }

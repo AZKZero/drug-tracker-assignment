@@ -45,4 +45,8 @@ public class HomeViewModel extends ViewModel {
     void saveDrug(Drug drug) {
         repository.saveDrug(drug);
     }
+
+    void clearDrugs() {
+        repository.clearDrugs();
+    }
 }

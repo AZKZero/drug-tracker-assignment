@@ -49,4 +49,8 @@ public class DrugRepository implements Repository {
     public void saveDrug(Drug drug) {
         CompletableFuture.runAsync(() -> localDrugSource.addNewDrug(drug));
     }
+
+    public void clearDrugs() {
+        CompletableFuture.runAsync(localDrugSource::clearAll);
+    }
 }

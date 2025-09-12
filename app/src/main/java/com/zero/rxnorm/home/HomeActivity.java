@@ -2,7 +2,7 @@ package com.zero.rxnorm.home;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.provider.AlarmClock;
+import android.provider.CalendarContract;
 import android.util.Log;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -11,6 +11,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.zero.rxnorm.IntroActivity;
 import com.zero.rxnorm.data.model.drugs.Drug;
 import com.zero.rxnorm.databinding.ActivityHomeBinding;
 import com.zero.rxnorm.search.SearchActivity;
@@ -32,6 +34,13 @@ public class HomeActivity extends AppCompatActivity implements MyMedicationAdapt
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         viewModel = new ViewModelProvider(this).get(HomeViewModel.class);
+
+        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+            finishAffinity();
+            viewModel.clearDrugs();
+            startActivity(new Intent(this, IntroActivity.class));
+            return;
+        }
 
         binding = ActivityHomeBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -56,6 +65,13 @@ public class HomeActivity extends AppCompatActivity implements MyMedicationAdapt
                     }
                 }
         );
+
+        binding.toolbar.setNavigationOnClickListener(v -> {
+            FirebaseAuth.getInstance().signOut();
+            finishAffinity();
+            viewModel.clearDrugs();
+            startActivity(new Intent(this, IntroActivity.class));
+        });
     }
 
     @Override
@@ -65,7 +81,10 @@ public class HomeActivity extends AppCompatActivity implements MyMedicationAdapt
 
     @Override
     public void onDrugClicked(Drug drug) {
-        Intent intent = new Intent(AlarmClock.ACTION_SHOW_ALARMS);
+        Intent intent = new Intent(Intent.ACTION_INSERT)
+                .setData(CalendarContract.Events.CONTENT_URI)
+                .putExtra(CalendarContract.Events.TITLE, "Take Medication")
+                .putExtra(CalendarContract.Events.DESCRIPTION, drug.getName());
 
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivity(intent);
