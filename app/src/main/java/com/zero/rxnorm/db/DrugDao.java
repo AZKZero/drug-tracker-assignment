@@ -19,6 +19,9 @@ public interface DrugDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertDrug(Drug drug);
 
+    @Query("SELECT COUNT(*) FROM Drug")
+    int countDrug();
+
     @Query("SELECT * FROM Drug")
     List<Drug> getMyMedications();
 

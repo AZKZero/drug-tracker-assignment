@@ -23,9 +23,14 @@ public class HomeViewModel extends ViewModel {
         this.repository = repository;
     }
     private final MutableLiveData<List<Drug>> drugsLiveData = new MutableLiveData<>();
+    private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
 
     public LiveData<List<Drug>> onDrugsFetched() {
         return drugsLiveData;
+    }
+
+    public LiveData<String> onError() {
+        return errorLiveData;
     }
 
     void fetchDrugs() {
@@ -43,7 +48,7 @@ public class HomeViewModel extends ViewModel {
     }
 
     void saveDrug(Drug drug) {
-        repository.saveDrug(drug);
+        repository.saveDrug(drug, error -> errorLiveData.postValue(error.getMessage()));
     }
 
     void clearDrugs() {

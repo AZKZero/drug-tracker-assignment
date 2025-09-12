@@ -10,6 +10,8 @@ import java.util.List;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import lombok.SneakyThrows;
+
 @Singleton
 public class LocalDrugSource implements DrugSource {
     DrugDao dao;
@@ -26,7 +28,12 @@ public class LocalDrugSource implements DrugSource {
         return dao.getMyMedicationsAsLiveData();
     }
 
-    public void addNewDrug(Drug drug) {
+    @SneakyThrows
+    public void addNewDrug(Drug drug){
+        var count = dao.countDrug();
+        if (count>=7) {
+            throw new Exception("You cannot add more than 7");
+        }
        dao.insertDrug(drug);
     }
 

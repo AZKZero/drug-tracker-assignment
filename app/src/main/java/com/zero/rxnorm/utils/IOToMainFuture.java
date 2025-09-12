@@ -21,6 +21,17 @@ public class IOToMainFuture {
                 }, main);
     }
 
+    public static <T> void runAsync(Runnable runnable, Executor main, ExecutorService background, Error error) {
+        CompletableFuture
+                .runAsync(runnable, background)
+                .whenCompleteAsync((result, thrown) -> {
+                    if (thrown != null) {
+                        Throwable cause = thrown instanceof CompletionException ? thrown.getCause() : thrown;
+                        error.onError(cause);
+                    }
+                }, main);
+    }
+
     public interface Success<T> {
         void onResult(T result);
     }

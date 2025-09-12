@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.provider.CalendarContract;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -48,6 +49,9 @@ public class HomeActivity extends AppCompatActivity implements MyMedicationAdapt
         adapter.attachGestureCallbackToRecyclerView(binding.medications);
 
         viewModel.getDrugLiveData().observe(this, adapter::setItems);
+        viewModel.onError().observe(this, s -> {
+            Toast.makeText(this, s, Toast.LENGTH_SHORT).show();
+        });
         binding.addMedication.setOnClickListener(v -> {
             launcher.launch(new Intent(this, SearchActivity.class));
         });

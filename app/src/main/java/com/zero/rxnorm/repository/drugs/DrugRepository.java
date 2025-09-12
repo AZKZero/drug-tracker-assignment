@@ -46,8 +46,8 @@ public class DrugRepository implements Repository {
         CompletableFuture.runAsync(() -> localDrugSource.deleteDrug(drug)).whenComplete((unused, throwable) -> {});
     }
 
-    public void saveDrug(Drug drug) {
-        CompletableFuture.runAsync(() -> localDrugSource.addNewDrug(drug));
+    public void saveDrug(Drug drug, IOToMainFuture.Error error) {
+        IOToMainFuture.runAsync(() -> localDrugSource.addNewDrug(drug), mainThreadExecutor, backgroundExecutor, error);
     }
 
     public void clearDrugs() {
