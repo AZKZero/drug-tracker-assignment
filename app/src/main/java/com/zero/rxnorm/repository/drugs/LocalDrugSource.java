@@ -37,6 +37,15 @@ public class LocalDrugSource implements DrugSource {
        dao.insertDrug(drug);
     }
 
+    @SneakyThrows
+    public void createNewDrug(Drug drug){
+        var count = dao.countCreatedDrug();
+        if (count>=3) {
+            throw new Exception("You cannot add more than 3");
+        }
+       dao.insertDrug(drug);
+    }
+
     public void deleteDrug(Drug drug) {
         dao.deleteDrug(drug.getId());
     }

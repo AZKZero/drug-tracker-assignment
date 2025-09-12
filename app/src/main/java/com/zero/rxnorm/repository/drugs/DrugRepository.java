@@ -31,11 +31,11 @@ public class DrugRepository implements Repository {
     }
 
     public void getDrugs(String tty, String name, IOToMainFuture.Success<List<Drug>> success, IOToMainFuture.Error error) {
-        IOToMainFuture.runAsync(() -> remoteDrugSource.getDrugsList(tty, name), mainThreadExecutor, backgroundExecutor, success, error);
+        IOToMainFuture.supplyAsync(() -> remoteDrugSource.getDrugsList(tty, name), mainThreadExecutor, backgroundExecutor, success, error);
     }
 
     public void getMyMedications(IOToMainFuture.Success<List<Drug>> success, IOToMainFuture.Error error) {
-        IOToMainFuture.runAsync(localDrugSource::getMyMedications, mainThreadExecutor, backgroundExecutor, success, error);
+        IOToMainFuture.supplyAsync(localDrugSource::getMyMedications, mainThreadExecutor, backgroundExecutor, success, error);
     }
 
     public LiveData<List<Drug>> getMyMedicationsAsLiveData() {
@@ -48,6 +48,10 @@ public class DrugRepository implements Repository {
 
     public void saveDrug(Drug drug, IOToMainFuture.Error error) {
         IOToMainFuture.runAsync(() -> localDrugSource.addNewDrug(drug), mainThreadExecutor, backgroundExecutor, error);
+    }
+
+    public void createDrug(Drug drug, IOToMainFuture.Success<Void> success, IOToMainFuture.Error error) {
+        IOToMainFuture.runAsync(() -> localDrugSource.createNewDrug(drug), mainThreadExecutor, backgroundExecutor, success, error);
     }
 
     public void clearDrugs() {

@@ -22,6 +22,9 @@ public interface DrugDao {
     @Query("SELECT COUNT(*) FROM Drug")
     int countDrug();
 
+    @Query("SELECT COUNT(*) FROM Drug WHERE isCreated = 1")
+    int countCreatedDrug();
+
     @Query("SELECT * FROM Drug")
     List<Drug> getMyMedications();
 

@@ -13,4 +13,7 @@
     <string name="btn_search_medication">Search Medications</string>
     <string name="hint_search_drugs">Search drugs</string>
     <string name="cd_medicine_icon">medicine icon</string>
+    <string name="hint_enter_rxcui">Enter Rxcui</string>
+    <string name="hint_enter_psn">Enter Psn</string>
+    <string name="btn_add_new_drug">Add New Drug</string>
 </resources>

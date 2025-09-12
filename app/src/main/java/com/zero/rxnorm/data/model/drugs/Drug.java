@@ -24,6 +24,7 @@ public class Drug implements Parcelable {
     @SerializedName("synonym") private String synonym;
     @SerializedName("tty") private String tty;
     @SerializedName("umlscui") private String umlscui;
+    @SerializedName("iscraeted") private Boolean isCreated = Boolean.FALSE;
 
 
     protected Drug(Parcel in) {
@@ -36,6 +37,7 @@ public class Drug implements Parcelable {
         synonym = in.readString();
         tty = in.readString();
         umlscui = in.readString();
+        isCreated = in.readBoolean();
     }
 
     public static final Parcelable.Creator<Drug> CREATOR = new Parcelable.Creator<>() {
@@ -66,5 +68,6 @@ public class Drug implements Parcelable {
         parcel.writeString(synonym);
         parcel.writeString(tty);
         parcel.writeString(umlscui);
+        parcel.writeBoolean(isCreated);
     }
 }

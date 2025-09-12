@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 
 public class IOToMainFuture {
 
-    public static <T> void runAsync(Supplier<T> supplier, Executor main, ExecutorService background, Success<T> success, Error error) {
+    public static <T> void supplyAsync(Supplier<T> supplier, Executor main, ExecutorService background, Success<T> success, Error error) {
         CompletableFuture
                 .supplyAsync(supplier, background)
                 .whenCompleteAsync((result, thrown) -> {
@@ -20,8 +20,20 @@ public class IOToMainFuture {
                     }
                 }, main);
     }
+    public static void runAsync(Runnable runnable, Executor main, ExecutorService background, Success<Void> success, Error error) {
+        CompletableFuture
+                .runAsync(runnable, background)
+                .whenCompleteAsync((result, thrown) -> {
+                    if (thrown != null) {
+                        Throwable cause = thrown instanceof CompletionException ? thrown.getCause() : thrown;
+                        error.onError(cause);
+                    } else {
+                        success.onResult(result);
+                    }
+                }, main);
+    }
 
-    public static <T> void runAsync(Runnable runnable, Executor main, ExecutorService background, Error error) {
+    public static void runAsync(Runnable runnable, Executor main, ExecutorService background, Error error) {
         CompletableFuture
                 .runAsync(runnable, background)
                 .whenCompleteAsync((result, thrown) -> {

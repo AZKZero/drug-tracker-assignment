@@ -56,6 +56,7 @@ public class SearchItemsAdapter extends RecyclerView.Adapter<SearchItemsAdapter.
 
         void bind(Drug drug) {
             binding.name.setText(drug.getName());
+            binding.rxcui.setText("Rxcui "+drug.getRxcui());
             binding.getRoot().setOnClickListener(v -> callback.onItemClicked(drug));
         }
     }

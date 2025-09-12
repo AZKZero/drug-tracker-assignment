@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.zero.rxnorm.IntroActivity;
+import com.zero.rxnorm.addnew.AddDrugActivity;
 import com.zero.rxnorm.data.model.drugs.Drug;
 import com.zero.rxnorm.databinding.ActivityHomeBinding;
 import com.zero.rxnorm.search.SearchActivity;
@@ -54,6 +55,9 @@ public class HomeActivity extends AppCompatActivity implements MyMedicationAdapt
         });
         binding.addMedication.setOnClickListener(v -> {
             launcher.launch(new Intent(this, SearchActivity.class));
+        });
+        binding.addNewDrug.setOnClickListener(v -> {
+            startActivity(new Intent(this, AddDrugActivity.class));
         });
 
         launcher = registerForActivityResult(
