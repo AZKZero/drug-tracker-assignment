@@ -65,7 +65,7 @@ public class MyMedicationAdapter extends RecyclerView.Adapter<MyMedicationAdapte
                 int position = viewHolder.getBindingAdapterPosition();
                 if (position != RecyclerView.NO_POSITION) {
                     var drug = items.get(position);
-                    callback.onDeleteClicked(drug);
+                    callback.onDeleteSwiped(drug);
                 }
             }
 
@@ -123,11 +123,14 @@ public class MyMedicationAdapter extends RecyclerView.Adapter<MyMedicationAdapte
         void bind(Drug drug) {
             binding.name.setText(drug.getName());
             binding.rxcui.setText("Rxcui "+drug.getRxcui());
-            binding.btnDelete.setOnClickListener(v -> callback.onDeleteClicked(drug));
+            binding.btnDelete.setOnClickListener(v -> callback.onDeleteSwiped(drug));
+            binding.foregroundLayout.setOnClickListener(v -> callback.onDrugClicked(drug));
         }
     }
 
     public interface MyMedicationAdapterCallback {
-        void onDeleteClicked(Drug drug);
+        void onDeleteSwiped(Drug drug);
+
+        void onDrugClicked(Drug drug);
     }
 }

@@ -2,6 +2,7 @@ package com.zero.rxnorm.home;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.provider.AlarmClock;
 import android.util.Log;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -58,7 +59,16 @@ public class HomeActivity extends AppCompatActivity implements MyMedicationAdapt
     }
 
     @Override
-    public void onDeleteClicked(Drug drug) {
+    public void onDeleteSwiped(Drug drug) {
         viewModel.deleteDrug(drug);
+    }
+
+    @Override
+    public void onDrugClicked(Drug drug) {
+        Intent intent = new Intent(AlarmClock.ACTION_SHOW_ALARMS);
+
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        }
     }
 }
