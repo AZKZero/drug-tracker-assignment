@@ -1,5 +1,8 @@
 package com.zero.rxnorm.search;
 
+import static android.view.View.GONE;
+import static android.view.View.VISIBLE;
+
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -34,10 +37,17 @@ public class SearchActivity extends AppCompatActivity implements SearchItemsAdap
         binding.medications.setAdapter(adapter);
 
 //        viewModel.fetchDrugs(name);
-        viewModel.onDrugsFetched().observe(this, adapter::setItems);
+        viewModel.onDrugsFetched().observe(this, items -> {
+            binding.shadowScrim.setVisibility(GONE);
+            adapter.setItems(items);
+        });
+        viewModel.onDrugsFetchError().observe(this, throwable -> {
+            binding.shadowScrim.setVisibility(GONE);
+        });
         binding.searchMedication.setOnClickListener(v -> {
             var text = Optional.ofNullable(binding.searchE.getText()).map(Objects::toString).orElse("");
             if (!text.isBlank()) {
+                binding.shadowScrim.setVisibility(VISIBLE);
                 viewModel.fetchDrugs(text);
             }
         });

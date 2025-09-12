@@ -23,13 +23,19 @@ public class SearchViewModel extends ViewModel {
         this.repository = repository;
     }
     private final MutableLiveData<List<Drug>> drugsLiveData = new MutableLiveData<>();
+    private final MutableLiveData<Throwable> drugsErrorLiveData = new MutableLiveData<>();
 
     public LiveData<List<Drug>> onDrugsFetched() {
         return drugsLiveData;
     }
 
+    public LiveData<Throwable> onDrugsFetchError() {
+        return drugsErrorLiveData;
+    }
+
     void fetchDrugs(String name) {
         repository.getDrugs("SBD", name, drugsLiveData::postValue, error -> {
+            drugsErrorLiveData.postValue(error);
            error.printStackTrace();
         });
     }
