@@ -57,7 +57,7 @@ public class MyMedicationAdapter extends RecyclerView.Adapter<MyMedicationAdapte
             public boolean onMove(@NonNull RecyclerView recyclerView,
                                   @NonNull RecyclerView.ViewHolder viewHolder,
                                   @NonNull RecyclerView.ViewHolder target) {
-                return false; // we only support swipe
+                return false;
             }
 
             @Override
@@ -80,7 +80,6 @@ public class MyMedicationAdapter extends RecyclerView.Adapter<MyMedicationAdapte
                     MyMedicationViewHolder vh = (MyMedicationViewHolder) viewHolder;
                     View foreground = vh.getForeground();
 
-                    // Let ItemTouchHelper draw the foreground sliding away
                     getDefaultUIUtil().onDraw(c, recyclerView, foreground, dX, dY,
                             actionState, isCurrentlyActive);
                 }
